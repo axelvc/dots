@@ -21,7 +21,7 @@ fi
 # files and directories manipulation
 alias mkdir="mkdir -p"
 alias cp="cp -r"
-alias rm="rm -rI"
+alias rm="rm -rf"
 
 # npm run for lazy people (me)
 np() {

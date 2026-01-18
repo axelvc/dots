@@ -55,12 +55,13 @@ return {
       'MunifTanjim/nui.nvim',
     },
   },
+  { 'tzachar/highlight-undo.nvim',        config = true },
   { 'MeanderingProgrammer/markdown.nvim', config = config 'ui.markdown' },
   { 'folke/which-key.nvim',               config = config 'ui.which_key' },
   { 'b0o/incline.nvim',                   config = config 'ui.file_popup' },
   { 'catgoose/nvim-colorizer.lua',        config = config 'ui.color_highlight' },
   { 'hoob3rt/lualine.nvim',               config = config 'ui.status_line',    event = 'VimEnter' },
-  { 'tzachar/highlight-undo.nvim',        config = true,                       event = 'VimEnter' },
+  { 'serhez/bento.nvim',                  config = true,                       keys = { ';' } },
   -- endregion: UI
 
   -- region: LSP
@@ -106,12 +107,12 @@ return {
 
   -- region: Utils
   'Darazaki/indent-o-matic',                                 -- auto set indentation width
-  { 'axelvc/unito.nvim',            lazy = true },           -- px to rem and vice-versa
   { 'nvim-lua/plenary.nvim',        lazy = true },           -- utility functions
   { 'kyazdani42/nvim-web-devicons', lazy = true },           -- nerd-font icons
   { 'nacro90/numb.nvim',            config = true },         -- preview line on :[number]
   { 'folke/flash.nvim',             event = 'VeryLazy' },    -- jump to search match
   { 'jghauser/mkdir.nvim',          event = 'BufWritePre' }, -- create directory on save
+  { 'axelvc/unito.nvim',            config = true,                           lazy = true },
   { 'axelvc/template-string.nvim',  config = config 'utils.template_string' },
   { 'Wansmer/treesj',               config = config 'utils.split_join',      lazy = true },
   { 'echasnovski/mini.nvim',        config = config 'utils.mini',            event = 'VeryLazy' },

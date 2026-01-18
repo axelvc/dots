@@ -42,9 +42,6 @@ map('n', 'L', ':bnext<Cr>', { desc = 'Focus next buffer', silent = true })
 -- delete buffer
 map('n', '<leader>bd', function() Snacks.bufdelete() end, { desc = 'Delete buffer' })
 
--- pick a buffer
-map('n', '<leader>bb', function() Snacks.picker.buffers() end, { desc = 'Pick a buffer' })
-
 -- close other buffers
 map('n', '<leader>bo', function() Snacks.bufdelete.other() end, { desc = 'Pick a buffer' })
 
@@ -54,6 +51,7 @@ mapdata {
 
 -- [[ neo-tree ]]
 map('n', '<C-n>', ':Neotree toggle<CR>', { silent = true })
+map('n', '<C-m>', ':Neotree toggle git_status<CR>', { silent = true })
 
 -- [[ ufo ]]
 map('n', 'zR', function() require('ufo').openAllFolds() end)
@@ -89,7 +87,8 @@ map({ 'n', 'i' }, '<c-b>', function()
 end, { silent = true, expr = true })
 
 -- [[ unito ]]
-map('n', '<leader>p', function() require('unito').toggle_px_rem() end, { desc = ' Toggle px/rem' })
+map('n', '<leader>p', function() require('unito').toggle() end, { desc = ' Toggle px/rem' })
+map('n', '<leader>P', function() require('unito').toggle_preview() end, { desc = ' Previe unito preview' })
 
 -- [[ notify ]]
 map('n', '<leader>n', function() Snacks.notifier.hide() end, { desc = 'Hide notifications' })
@@ -104,8 +103,8 @@ map('n', '<leader>gs', function() Snacks.picker.git_status() end, { desc = 'Stat
 map('n', '<leader>z', function() Snacks.zen() end, { desc = 'Zen Mode' })
 
 -- [[ flash.nvim ]]
-map({ "n", "x", "o" }, '<leader>s', function() require("flash").jump() end, { desc = "Flash" })
-map({ "n", "x", "o" }, '<leader>S', function() require("flash").treesitter() end, { desc = "Flash Tressiter" })
+map({ "n", "x", "o" }, 'gs', function() require("flash").jump() end, { desc = "Flash" })
+map({ "n", "x", "o" }, 'gS', function() require("flash").treesitter() end, { desc = "Flash Tressiter" })
 map('o', 'r', function() require("flash").remote() end, { desc = "Remote Flash" })
 map({ 'o', 'x' }, 'R', function() require("flash").treesitter_search() end, { desc = "Treesitter Search" })
 map('c', '<c-f>', function() require("flash").toggle() end, { desc = "Toggle Flash Search" })

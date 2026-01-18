@@ -48,7 +48,7 @@ o.fillchars = {
 }
 
 -- wrapping
-o.wrap = false
+o.wrap = true
 o.breakindent = true
 o.linebreak = true
 o.showbreak = '››› '

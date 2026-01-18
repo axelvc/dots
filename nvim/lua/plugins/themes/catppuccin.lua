@@ -1,7 +1,27 @@
 local catppuccin = require 'catppuccin'
 
+-- Check if ghostty has transparency enabled
+local function has_ghostty_transparency()
+  local GHOSTTY_PATH = vim.fn.expand '~/.config/ghostty/config'
+  local file = io.open(GHOSTTY_PATH, 'r')
+
+  if not file then
+    return false
+  end
+
+  for line in file:lines() do
+    local opacity = line:match '^background%-opacity%s*=%s*([%d%.]+)'
+    if opacity then
+      file:close()
+      return tonumber(opacity) < 1
+    end
+  end
+
+  file:close() return false
+end
+
 catppuccin.setup {
-  transparent_background = false,
+  transparent_background = has_ghostty_transparency(),
   background = {
     light = 'latte',
     dark = 'mocha',

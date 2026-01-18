@@ -20,7 +20,7 @@ end
 function Filetype.picker()
   Snacks.picker.pick({
     title = 'Filetypes',
-    layout = { preset = 'vscode' },
+    layout = { preset = 'select' },
     items = Filetype.items,
     format = function(item)
       return {
