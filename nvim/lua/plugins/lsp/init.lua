@@ -38,3 +38,5 @@ vim.lsp.config('jsonls', {
 vim.lsp.config('angularls', {
   workspace_required = true,
 })
+
+vim.lsp.enable('sourcekit')
