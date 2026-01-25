@@ -24,6 +24,7 @@ require('conform').setup {
     json = format,
     jsonc = format,
     python = { 'ruff_fix', 'ruff_format', 'ruff_organize_imports' },
+    rust = { 'rustfmt' },
   },
   formatters = {
     prettierd = {

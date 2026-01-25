@@ -40,3 +40,29 @@ vim.lsp.config('angularls', {
 })
 
 vim.lsp.enable('sourcekit')
+
+vim.lsp.config('rust_analyzer', {
+  on_attach = function(_, bufnr)
+    _G.lsp_maps(bufnr)
+  end
+})
+
+local vue_plugin = {
+  name = '@vue/typescript-plugin',
+  location = vim.fn.expand('~/.local/share/nvim/mason/packages/vue-language-server/node_modules/@vue/typescript-plugin'),
+  languages = { 'vue' },
+  configNamespace = 'typescript',
+}
+
+vim.lsp.config('vtsls', {
+  filetypes = { 'typescript', 'javascript', 'javascriptreact', 'typescriptreact', 'vue' },
+  settings = {
+    vtsls = {
+      tsserver = {
+        globalPlugins = {
+          vue_plugin,
+        },
+      },
+    },
+  },
+})
