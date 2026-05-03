@@ -1,3 +1,9 @@
+local events = require("neo-tree.events")
+
+local function on_move(data)
+  Snacks.rename.on_rename_file(data.source, data.destination)
+end
+
 require('neo-tree').setup {
   close_if_last_window = true,
   hide_root_node = true,
@@ -22,8 +28,10 @@ require('neo-tree').setup {
     use_libuv_file_watcher = true,
   },
   event_handlers = {
+    { event = events.FILE_MOVED,   handler = on_move },
+    { event = events.FILE_RENAMED, handler = on_move },
     {
-      event = 'file_opened',
+      event = events.FILE_OPENED,
       handler = function() --auto close
         require('neo-tree.command').execute { action = 'close' }
       end,

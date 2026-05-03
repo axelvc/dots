@@ -3,8 +3,6 @@ alias agcp="cp ~/.dots/AGENTS.md ."
 alias oc="opencode"
 
 alias sudo="sudo " # allow alias in sudo
-alias chmod='chmod --preserve-root -v'
-alias chown='chown --preserve-root -v'
 alias py=python3
 
 if ! command -v pip &> /dev/null; then

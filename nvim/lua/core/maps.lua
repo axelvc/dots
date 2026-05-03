@@ -49,6 +49,9 @@ mapdata {
   '<leader>b', group = 'Buffer',
 }
 
+-- reload buffer
+map('n', '<c-e>', ':e!<CR>', { desc = 'Reload buffer', silent = true })
+
 -- [[ neo-tree ]]
 map('n', '<C-n>', ':Neotree toggle<CR>', { silent = true })
 map('n', '<C-m>', ':Neotree toggle git_status<CR>', { silent = true })
@@ -94,6 +97,7 @@ map('n', '<leader>P', function() require('unito').toggle_preview() end, { desc =
 map('n', '<leader>n', function() Snacks.notifier.hide() end, { desc = 'Hide notifications' })
 
 -- [[ pickers ]]
+map('n', '<leader><C-r>', function() Snacks.picker.resume() end, { desc = 'Resume last picker' })
 map('n', '<C-p>', function() Snacks.picker.files() end, { desc = 'Find file' })
 map('n', '<leader>/', function() Snacks.picker.grep() end, { desc = 'Find word' })
 map('n', '<leader><leader>', function() Snacks.picker() end, { desc = 'Pickers' })

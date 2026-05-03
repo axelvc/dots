@@ -67,6 +67,11 @@ return {
     exclude = {
       'node_modules',
     },
+    layout = {
+      preset = function()
+        return vim.o.columns >= 150 and 'default' or 'vertical'
+      end,
+    },
     formatters = {
       file = {
         filename_first = true,
