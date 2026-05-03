@@ -5,6 +5,8 @@ local function config(name)
   end
 end
 
+-- https://github.com/wojciech-kulik/xcodebuild.nvim
+
 return {
   -- region: Themes
   { 'catppuccin/nvim',            name = 'catppuccin',         lazy = false,      config = config 'themes.catppuccin' },
@@ -119,12 +121,4 @@ return {
   { 'numToStr/Comment.nvim',        config = config 'utils.comments',        event = 'VeryLazy' },
   { 'kylechui/nvim-surround',       config = config 'utils.pairs',           event = 'VeryLazy' },
   { 'folke/snacks.nvim',            config = require 'plugins.utils.snacks', priority = 1000 },
-  {
-    'NickvanDyke/opencode.nvim',
-    config = function()
-      ---@type opencode.Opts
-      vim.g.opencode_opts = {}
-      vim.o.autoread = true
-    end,
-  }
 }
