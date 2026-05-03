@@ -1,40 +1,40 @@
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 OS="$(uname -s)"
 
+packages=("zsh" "ripgrep" "fd" "btop" "eza" "fzf" "gitui" "lazygit" "glow" "git" "starship" "wget" "lf" "git-delta" "dust" "neovim")
+
+install_arch() {
+    sudo sed -i 's/^#Color$/Color/' /etc/pacman.conf
+    sudo sed -i 's/^#VerbosePkgLists$/VerbosePkgLists/' /etc/pacman.conf
+
+    sudo pacman -Syu
+
+    # paru
+    if ! command -v paru &> /dev/null; then
+        echo "Installing paru..."
+        git clone https://aur.archlinux.org/paru.git
+        cd paru
+        makepkg -si
+        cd ..
+        rm -rf paru
+    fi
+
+    local_packages=("github-cli" "unzip" "tar")
+    sudo paru -S --needed "${packages[@]}" "${local_packages[@]}"
+}
+
+install_macos() {
+    if ! command -v brew &> /dev/null; then
+        echo "Installing Homebrew..."
+        /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    fi
+
+    local_packages=("gh" "mole")
+    brew update
+    brew install "${packages[@]}" "${local_packages[@]}"
+}
+
 install_packages() {
-    packages=("zsh" "ripgrep" "fd" "btop" "eza" "fzf" "gitui" "lazygit" "glow" "git" "starship" "wget" "lf" "git-delta" "dust" "neovim")
-
-    install_arch() {
-        sudo sed -i 's/^#Color$/Color/' /etc/pacman.conf
-        sudo sed -i 's/^#VerbosePkgLists$/VerbosePkgLists/' /etc/pacman.conf
-
-        sudo pacman -Syu
-
-        # paru
-        if ! command -v paru &> /dev/null; then
-            echo "Installing paru..."
-            git clone https://aur.archlinux.org/paru.git
-            cd paru
-            makepkg -si
-            cd ..
-            rm -rf paru
-        fi
-
-        local_packages=("github-cli" "unzip" "tar")
-        sudo paru -S --needed "${packages[@]}" "${local_packages[@]}"
-    }
-
-    install_macos() {
-        if ! command -v brew &> /dev/null; then
-            echo "Installing Homebrew..."
-            /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
-        fi
-
-        local_packages=("gh" "mole")
-        brew update
-        brew install "${packages[@]}" "${local_packages[@]}"
-    }
-
     if [ "$OS" == "Darwin" ]; then
         install_macos
     elif [ "$OS" == "Linux" && -f /etc/arch-release ]; then
@@ -84,7 +84,7 @@ setup_configs() {
     ln -sf $DIR/.zshrc $HOME
 }
 
-install_packages()
+install_packages
 setup_zim
 setup_git
 setup_configs

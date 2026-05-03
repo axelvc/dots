@@ -39,6 +39,5 @@ source $HOME/.dots/fzf/key-bindings.zsh
 # Extra
 source $HOME/.dots/alias.sh
 
-autoload "$(rip completion zsh)"
 eval "$(fnm env --use-on-cd --shell zsh)"
 eval "$(starship init zsh)"
