@@ -19,6 +19,7 @@ o.clipboard = 'unnamedplus'
 o.laststatus = 3
 
 -- ui
+o.termguicolors = true
 o.winborder = 'none'
 o.cmdheight = 1
 o.foldcolumn = '1'

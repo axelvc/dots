@@ -34,9 +34,17 @@ install_macos() {
     brew install "${packages[@]}" "${local_packages[@]}"
 }
 
+config_macos() {
+    defaults write -g ApplePressAndHoldEnabled -bool false
+    defaults write com.apple.dock autohide-delay -float 0
+    defaults write com.apple.dock autohide-time-modifier -float 0.2
+    killall Dock
+}
+
 install_packages() {
     if [ "$OS" == "Darwin" ]; then
         install_macos
+        config_macos
     elif [ "$OS" == "Linux" && -f /etc/arch-release ]; then
         install_arch
     else
