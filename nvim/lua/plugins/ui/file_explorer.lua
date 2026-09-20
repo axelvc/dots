@@ -14,7 +14,7 @@ require('neo-tree').setup {
   log_level = 'error',
   window = {
     auto_expand_width = true,
-    position = 'right',
+    -- position = 'right',
     width = 45,
     mappings = {
       ['o'] = 'open',

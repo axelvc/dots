@@ -57,7 +57,7 @@ return {
       'MunifTanjim/nui.nvim',
     },
   },
-  { 'tzachar/highlight-undo.nvim',        config = true },
+  -- { 'tzachar/highlight-undo.nvim',        config = true },
   { 'MeanderingProgrammer/markdown.nvim', config = config 'ui.markdown' },
   { 'folke/which-key.nvim',               config = config 'ui.which_key' },
   { 'b0o/incline.nvim',                   config = config 'ui.file_popup' },
@@ -118,7 +118,6 @@ return {
   { 'axelvc/template-string.nvim',  config = config 'utils.template_string' },
   { 'Wansmer/treesj',               config = config 'utils.split_join',      lazy = true },
   { 'echasnovski/mini.nvim',        config = config 'utils.mini',            event = 'VeryLazy' },
-  { 'numToStr/Comment.nvim',        config = config 'utils.comments',        event = 'VeryLazy' },
   { 'kylechui/nvim-surround',       config = config 'utils.pairs',           event = 'VeryLazy' },
   { 'folke/snacks.nvim',            config = require 'plugins.utils.snacks', priority = 1000 },
 }
