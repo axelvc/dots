@@ -31,8 +31,9 @@ return {
       'JoosepAlviste/nvim-ts-context-commentstring',
       {
         'saghen/blink.pairs',
-        dependencies = 'saghen/blink.download',
+        dependencies = 'saghen/blink.lib',
         version = '*',
+        build = function() require('blink.pairs').download():pwait(60000) end,
       },
     },
   },
@@ -93,16 +94,13 @@ return {
   { -- completions
     'saghen/blink.cmp',
     dependencies = {
-      'rafamadriz/friendly-snippets',
       'onsails/lspkind-nvim',
-      { 'L3MON4D3/LuaSnip', tag = 'v2.4.0', build = 'make install_jsregexp' }
     },
     version = '1.*',
     event = 'InsertEnter',
     config = config 'lsp.completions',
   },
   { 'b0o/schemastore.nvim',           lazy = true },
-  { 'supermaven-inc/supermaven-nvim', lazy = true },
   { 'stevearc/conform.nvim',          config = config 'lsp.formatting' },
   { 'mfussenegger/nvim-lint',         config = config 'lsp.linting' },
   -- endregion: LSP
@@ -114,8 +112,6 @@ return {
   { 'nacro90/numb.nvim',            config = true },         -- preview line on :[number]
   { 'folke/flash.nvim',             event = 'VeryLazy' },    -- jump to search match
   { 'jghauser/mkdir.nvim',          event = 'BufWritePre' }, -- create directory on save
-  { 'axelvc/unito.nvim',            config = true,                           lazy = true },
-  { 'axelvc/template-string.nvim',  config = config 'utils.template_string' },
   { 'Wansmer/treesj',               config = config 'utils.split_join',      lazy = true },
   { 'echasnovski/mini.nvim',        config = config 'utils.mini',            event = 'VeryLazy' },
   { 'kylechui/nvim-surround',       config = config 'utils.pairs',           event = 'VeryLazy' },

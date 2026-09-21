@@ -1,19 +1,3 @@
--- TODO: replace with mini.snippets
-local luasnip = require 'luasnip'
-luasnip.filetype_extend('typescript', { 'javascript' })
-luasnip.filetype_extend('typescriptreact', { 'javascriptreact' })
-require('luasnip.loaders.from_vscode').lazy_load()
-
-luasnip.config.setup {
-  region_check_events = 'CursorHold',
-}
-
-require('supermaven-nvim').setup {
-  keymaps = {
-    accept_suggestion = '<C-l>',
-  },
-}
-
 require('blink.cmp').setup {
   keymap = {
     preset = 'enter',
