@@ -1,7 +1,7 @@
 DIR="$( cd "$( dirname "${BASH_SOURCE[0]}" )" >/dev/null 2>&1 && pwd )"
 OS="$(uname -s)"
 
-packages=("zsh" "ripgrep" "fd" "btop" "eza" "fzf" "gitui" "lazygit" "glow" "git" "starship" "wget" "lf" "git-delta" "dust" "neovim")
+packages=("zsh" "ripgrep" "fd" "btop" "eza" "fzf" "gitui" "starship" "wget" "lf" "git-delta" "dust" "neovim" "mole")
 
 install_arch() {
     sudo sed -i 's/^#Color$/Color/' /etc/pacman.conf
@@ -58,6 +58,7 @@ setup_zim() {
     echo "zmodule fzf" >> ~/.zimrc
     zsh
     zimfw install
+    exit
     chsh -s $(which zsh)
 }
 
@@ -83,7 +84,7 @@ setup_configs() {
     for dir in $DIR/*; do
         [[ -d "$dir" ]] || continue
 
-        name="$(basename "$path")"
+	    name=$(basename "$dir")
         rm -rf $HOME/.config/$name
         ln -sf $DIR/$name $HOME/.config/
     done
