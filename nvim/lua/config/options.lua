@@ -1,9 +1,10 @@
 local o = vim.opt
-local g = vim.g
 
-g.mapleader = ' '
+vim.g.mapleader = ' '
+vim.g.autoformat = false -- LazyVim: never format on save
 
-g.signs = {
+-- Diagnostic icons, also used by lualine, snacks and custom diagnostic config
+vim.g.signs = {
   error = ' ',
   warn = ' ',
   info = ' ',
@@ -12,30 +13,19 @@ g.signs = {
   trace = ' ',
 }
 
--- misc
+-- Behavior
 o.hidden = true
 o.matchpairs = { '(:)', '{:}', '[:]', '<:>' }
 o.clipboard = 'unnamedplus'
-o.laststatus = 3
-
--- ui
-o.termguicolors = true
 o.winborder = 'none'
 o.cmdheight = 1
 o.foldcolumn = '1'
-o.mouse = 'a'
 o.scrolloff = 5
 o.signcolumn = 'yes:2'
-o.splitbelow = true
-o.splitkeep = 'screen'
-o.splitright = true
 o.pumheight = 15
-o.list = true
--- o.winborder = 'rounded'
 o.listchars = {
   tab = '· ',
   eol = '~',
-  -- space = '·',
 }
 o.fillchars = {
   eob = ' ',
@@ -48,46 +38,34 @@ o.fillchars = {
   foldsep = ' ',
 }
 
--- wrapping
+-- Wrapping
 o.wrap = true
 o.breakindent = true
-o.linebreak = true
 o.showbreak = '››› '
 
--- folding
-o.foldlevel = 99
+-- Folding
 o.foldlevelstart = 99
 o.foldenable = true
 
--- indention
+-- Indentation
 o.autoindent = true
-o.smartindent = true
-o.expandtab = true
-
--- search
-o.ignorecase = true
-o.smartcase = true
-
--- tabs
-o.shiftwidth = 2
 o.softtabstop = 2
-o.tabstop = 2
 
--- cursor info
-o.number = true
-o.relativenumber = true
-o.cursorline = true
+-- Cursor
 o.cursorlineopt = { 'both' }
 o.guicursor = { 'a:blinkwait700-blinkoff750-blinkon250', 'i:ver20', 'r-o:hor20', 'v:block' }
 
--- window title
+-- Window title
 o.title = true
-o.titlestring = (' %s'):format(vim.fn.expand('%:p:h:t')) -- convert "foo/bar/etc" into "etc"
+o.titlestring = (' %s'):format(vim.fn.expand '%:p:h:t')
 
--- performance
+-- Performance
 o.timeoutlen = 400
 o.updatetime = 0
 o.swapfile = false
+
+-- keep cursor movement instant (no smooth-scroll animation)
+o.smoothscroll = false
 
 vim.filetype.add {
   extension = {
@@ -101,7 +79,7 @@ vim.filetype.add {
   },
 }
 
-if os.getenv('TERM_PROGRAM') == 'WezTerm' then
-  vim.cmd([[let &t_Cs = "\e[60m"]]) -- Inform vim how to enable undercurl in wezterm
-  vim.cmd([[let &t_Ce = "\e[24m"]]) -- Inform vim how to disable undercurl in wezterm (this disables all underline modes)
+if os.getenv 'TERM_PROGRAM' == 'WezTerm' then
+  vim.cmd [[let &t_Cs = "\e[60m"]] -- enable undercurl in wezterm
+  vim.cmd [[let &t_Ce = "\e[24m"]] -- disable undercurl in wezterm
 end
