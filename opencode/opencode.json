@@ -1,12 +1,12 @@
 {
-  "plugins": ["superpowers@git+https://github.com/obra/superpowers.git", "opencode-antigravity-auth@2.1.2"],
-  "mcp": {
-    "servers": {
-      "producthunt": {
-        "type": "remote",
-        "url": "https://mcp.producthunt.com/mcp",
-        "disabled": true
-      }
-    }
-  }
+	"plugins": ["opencode-antigravity-auth@2.1.2"],
+	"mcp": {
+		"servers": {
+			"producthunt": {
+				"type": "remote",
+				"url": "https://mcp.producthunt.com/mcp",
+				"disabled": true
+			}
+		}
+	}
 }
