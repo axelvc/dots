@@ -4,7 +4,8 @@
     "servers": {
       "producthunt": {
         "type": "remote",
-        "url": "https://mcp.producthunt.com/mcp"
+        "url": "https://mcp.producthunt.com/mcp",
+        "disabled": true
       }
     }
   }

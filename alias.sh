@@ -21,9 +21,11 @@ alias mkdir="mkdir -p"
 alias cp="cp -r"
 alias rm="rm -rf"
 
-# npm run for lazy people (me)
+# npm commands for lazy people (me)
 np() {
-  if [ -f "pnpm-lock.yaml" ]; then
+  if [ -f "bun.lock" ]; then
+    bun "$@"
+  elif [ -f "pnpm-lock.yaml" ]; then
     pnpm "$@"
   else
     npm "$@"
